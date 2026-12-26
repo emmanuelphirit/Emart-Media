@@ -7,7 +7,7 @@ The GitHub backend with Netlify's sign-in relay was tried first. GitHub authoris
 
 ## Setup
 1. Turbo -> Git connection: install the Turbo GitHub App for `Emart-Media` only.
-2. Turbo -> Sites: repo `emmanuelphirit/Emart-Media`, branch `develop`, config path `src/admin/config.yml`, admin URL(s) of every place the CMS runs.
+2. Turbo -> Sites: repo `emmanuelphirit/Emart-Media`, branch `main`, config path `src/admin/config.yml`, admin URL(s) of every place the CMS runs.
 3. Put the Site ID in `turbo_site_id`. It is not a secret.
 
 ## Editors and limits

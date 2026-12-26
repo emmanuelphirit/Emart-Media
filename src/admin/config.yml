@@ -1,12 +1,12 @@
 backend:
   name: turbo-github
   turbo_site_id: 6f4514eb-4531-4a58-a60b-2023903ac5f7
-  branch: develop
+  branch: main
   squash_merges: true
 local_backend: true
 publish_mode: editorial_workflow
 show_preview_links: true
-site_url: https://emmanuelphirit.github.io/Emart-Media
+site_url: https://emartdigitalmedia.netlify.app
 logo:
   src: ../assets/images/emart-logo.webp
 media_folder: src/uploads
