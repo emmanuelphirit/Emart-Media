@@ -188,7 +188,7 @@
     const timer = setTimeout(() => abort.abort(), SEND_TIMEOUT_MS);
 
     try {
-      const response = await fetch("/", {
+      const response = await fetch(window.location.pathname, {
         method: "POST",
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
         body: new URLSearchParams(new FormData(form)).toString(),
@@ -210,6 +210,15 @@
       sendButton.textContent = "Send enquiry";
     }
   });
+
+  // A service chosen on the Services page arrives in the address.
+  const wanted = new URLSearchParams(window.location.search).get("service");
+  const preselected = boxes.find((box) => box.value === wanted);
+  if (preselected) {
+    preselected.checked = true;
+    const group = preselected.closest("details");
+    if (group) group.open = true;
+  }
 
   // Browsers may restore ticked boxes after a reload or back navigation.
   syncSelection();

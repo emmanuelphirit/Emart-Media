@@ -1,0 +1,97 @@
+---
+layout: base.njk
+permalink: /contact/
+eleventyComputed:
+  pageTitle: "{{ home.enquiry.heading }} | {{ settings.name }}"
+  pageDescription: "{{ home.meta.enquiry }}"
+---
+    <section class="section order" id="order" aria-labelledby="order-title">
+      <div class="section-head">
+        <h1 id="order-title">{{ home.enquiry.heading }}</h1>
+        <div class="section-intro">
+          <p>{{ home.enquiry.intro }}</p>
+        </div>
+      </div>
+
+      <div class="order-grid">
+        <form class="enquiry-form" id="enquiry-form" name="enquiry" method="POST"{% if build.formMode == "netlify" %} data-netlify="true" netlify-honeypot="bot-field"{% endif %} data-mode="{{ build.formMode }}" data-whatsapp="{{ settings.whatsapp | digits }}" data-email="{{ settings.email }}" data-success="{{ home.enquiry.success_message }}">
+          {% if build.formMode == "netlify" %}<input type="hidden" name="form-name" value="enquiry" />
+          <input type="hidden" name="subject" value="New website enquiry (%{submissionId})" />
+          <p class="visually-hidden" aria-hidden="true">
+            <label>Leave this field empty <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
+          </p>{% else %}<noscript><p>To send an enquiry, use the contact details on this page.</p></noscript>{% endif %}
+
+          <fieldset class="picker" id="services-field" aria-describedby="services-error">
+            <legend tabindex="-1" id="services-legend">Which services do you need? <span class="required">(required)</span></legend>
+            <p class="selection" id="selection" role="status">Open a category and tick one or more services.</p>
+            <div class="picker-groups">
+              {% for c in categories %}
+              <details class="picker-group">
+                <summary><span>{{ c.title }}</span><span class="picker-count"></span></summary>
+                {% for s in c.services %}<label class="option"><input type="checkbox" name="services[]" value="{{ s.name }}" data-price="{{ s | price }}" /><span class="option-name">{{ s.name }}</span><span class="option-price">{{ s | price }}</span></label>
+                {% endfor %}
+              </details>
+              {% endfor %}
+              <label class="option option-custom"><input type="checkbox" name="services[]" value="Custom Quotation" data-price="Custom quote" /><span class="option-name">Custom Quotation</span><span class="option-price">For complex projects</span></label>
+            </div>
+            <p class="error" id="services-error" hidden></p>
+          </fieldset>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="fname">Full name <span class="required">(required)</span></label>
+              <input type="text" id="fname" name="name" autocomplete="name" required maxlength="120" aria-describedby="fname-error" />
+              <p class="error" id="fname-error" hidden></p>
+            </div>
+            <div class="field">
+              <label for="fphone">Phone or WhatsApp <span class="required">(required)</span></label>
+              <input type="tel" id="fphone" name="phone" autocomplete="tel" required maxlength="30" aria-describedby="fphone-error" />
+              <p class="error" id="fphone-error" hidden></p>
+            </div>
+            <div class="field">
+              <label for="femail">Email</label>
+              <input type="email" id="femail" name="email" autocomplete="email" maxlength="254" aria-describedby="femail-error" />
+              <p class="error" id="femail-error" hidden></p>
+            </div>
+            <div class="field">
+              <label for="fbiz">Business or brand name</label>
+              <input type="text" id="fbiz" name="business" autocomplete="organization" maxlength="160" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="fnotes">Project details</label>
+            <p class="hint" id="fnotes-hint">{{ home.enquiry.details_hint }}</p>
+            <textarea id="fnotes" name="message" rows="5" maxlength="3000" aria-describedby="fnotes-hint"></textarea>
+          </div>
+
+          <div class="field">
+            <label for="fhow">How did you hear about us?</label>
+            <select id="fhow" name="heard-via">
+              <option value="">Select an option</option>{% for h in home.enquiry.heard_via %}<option>{{ h }}</option>{% endfor %}
+            </select>
+          </div>
+
+          <div class="send">
+            {% if build.formMode == "netlify" %}<button class="button button-blue" id="send-form" type="submit">Send enquiry</button>{% endif %}
+            <div class="send-alternatives" id="send-alternatives" hidden>
+              <p>{% if build.formMode == "netlify" %}Or send the same details by{% else %}Send your enquiry by{% endif %}</p>
+              <button class="button button-line" id="send-whatsapp" type="button">WhatsApp</button>
+              <button class="button button-line" id="send-email" type="button">Email</button>
+            </div>
+          </div>
+          <div class="form-status" id="form-status" role="status" tabindex="-1"></div>
+        </form>
+
+        <aside class="contact" aria-labelledby="contact-title">
+          <h3 id="contact-title">Contact us directly</h3>
+          <dl>
+            <div><dt>WhatsApp</dt><dd><a href="https://wa.me/{{ settings.whatsapp | digits }}" target="_blank" rel="noopener">{{ settings.whatsapp }}</a></dd></div>
+            <div><dt>Call</dt><dd>{% for p in settings.phones %}<a href="tel:+{{ p | digits }}">{{ p }}</a>{% if not loop.last %}<br />{% endif %}{% endfor %}</dd></div>
+            <div><dt>Email</dt><dd><a href="mailto:{{ settings.email }}">{{ settings.email }}</a></dd></div>
+            <div><dt>Location</dt><dd>{{ settings.location }}</dd></div>
+            <div><dt>Response time</dt><dd>{{ settings.response_time }}</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </section>

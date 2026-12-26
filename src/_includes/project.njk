@@ -2,7 +2,7 @@
 layout: base.njk
 ---
 <article class="section story">
-  <p><a href="/work/">All work</a></p>
+  <p><a href="/portfolio/">All work</a></p>
   <h1>{{ title }}</h1>
   <p class="story-meta">{{ category }}{% if client %} · {{ client }}{% endif %}</p>
   <p class="story-lead">{{ summary }}</p>
@@ -12,5 +12,5 @@ layout: base.njk
     {% for shot in gallery %}<figure>{% picture shot.image, shot.alt %}{% if shot.caption %}<figcaption>{{ shot.caption }}</figcaption>{% endif %}</figure>
     {% endfor %}
   </div>
-  <p><a class="button button-blue" href="/#order">{{ settings.nav_cta }}</a></p>
+  <p><a class="button button-blue" href="/contact/#order">{{ settings.nav_cta }}</a></p>
 </article>

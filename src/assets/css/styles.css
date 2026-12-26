@@ -292,3 +292,13 @@ legend { font-family: var(--display); font-size: 1.35rem; font-weight: 800; line
 .prose ol { list-style: decimal; padding-left: 1.4em; }
 .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 24px; }
 .gallery figcaption { color: var(--muted); font-size: 0.9375rem; margin-top: 8px; }
+
+/* SEPARATE PAGES */
+.section-head h1, .about h1 { font-size: clamp(2.1rem, 4.6vw, 3.75rem); font-weight: 800; letter-spacing: -0.025em; }
+.site-nav a[aria-current="page"] { color: var(--blue); text-decoration: underline; text-decoration-thickness: 2px; }
+.section.about { padding-top: var(--section); }
+.more { margin-top: 16px; font-weight: 700; }
+.band p { max-width: 36rem; margin-top: 16px; }
+.band .band-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: 28px; }
+.band a:not(.button) { color: var(--ink); font-weight: 700; }
+@media (min-width: 761px) and (max-width: 900px) { .site-nav { gap: 14px; font-size: 0.9375rem; } .logo img { width: 110px; } }

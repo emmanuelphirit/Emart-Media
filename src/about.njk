@@ -1,0 +1,19 @@
+---
+layout: base.njk
+permalink: /about/
+eleventyComputed:
+  pageTitle: "{{ home.about.heading }} | {{ settings.name }}"
+  pageDescription: "{{ home.meta.about }}"
+---
+    <section class="section about" id="about" aria-labelledby="about-title">
+      <h1 id="about-title">{{ home.about.heading }}</h1>
+      <div class="about-text">
+        <p class="lead">{{ home.about.lead }}</p>
+        <p>{{ home.about.text }}</p>
+      </div>
+    </section>
+    <section class="section process band" aria-labelledby="cta-title">
+      <h2 id="cta-title">{{ home.cta.heading }}</h2>
+      <p>{{ home.cta.text }}</p>
+      <p class="band-actions"><a class="button button-blue" href="/contact/">{{ settings.nav_cta }}</a></p>
+    </section>

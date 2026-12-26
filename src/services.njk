@@ -1,0 +1,50 @@
+---
+layout: base.njk
+permalink: /services/
+eleventyComputed:
+  pageTitle: "{{ home.services.heading }} | {{ settings.name }}"
+  pageDescription: "{{ home.meta.services }}"
+---
+    <section class="section" id="services" aria-labelledby="services-title">
+      <div class="section-head">
+        <h1 id="services-title">{{ home.services.heading }}</h1>
+        <div class="section-intro">
+          <p>{{ home.services.intro }} <a href="/contact/?service=Custom%20Quotation#order">{{ home.services.custom_link_label }}</a>.</p>
+          {% if home.services.pricing_note %}<p>{{ home.services.pricing_note }}</p>{% endif %}
+        </div>
+      </div>
+      {% for c in categories %}
+      <article class="division" id="{{ c.anchor }}" aria-labelledby="{{ c.anchor }}-title">
+        <div class="division-intro">
+          <h3 id="{{ c.anchor }}-title">{{ c.title }}</h3>
+          <p>{{ c.note }}</p>
+        </div>
+        <ul class="service-list" role="list">
+          {% for s in c.services %}
+          <li class="service">
+            <div class="service-text">
+              <h4>{{ s.name }}</h4>
+              {% if s.detail %}<p class="service-detail">{{ s.detail }}</p>{% endif %}
+            </div>
+            <p class="price">{{ s | price }}</p>
+            <a class="enquire" href="/contact/?service={{ s.name | urlencode }}#order"><span class="enquire-label">Enquire</span><span class="visually-hidden"> about {{ s.name }}</span></a>
+          </li>
+          {% endfor %}
+        </ul>
+      </article>
+      {% endfor %}
+    </section>
+    <section class="section process" id="process" aria-labelledby="process-title">
+      <h2 id="process-title">{{ home.process.heading }}</h2>
+      <ol class="steps" role="list">
+        {% for s in home.process.steps %}<li><h3>{{ s.title }}</h3><p>{{ s.text }}</p></li>
+        {% endfor %}
+      </ol>
+    </section>
+    <section class="section terms" id="terms" aria-labelledby="terms-title">
+      <h2 id="terms-title">{{ home.terms.heading }}</h2>
+      <dl>
+        {% for t in home.terms.items %}<div><dt>{{ t.label }}</dt><dd>{{ t.text }}</dd></div>
+        {% endfor %}
+      </dl>
+    </section>

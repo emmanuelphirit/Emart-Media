@@ -1,0 +1,18 @@
+---
+layout: base.njk
+permalink: /portfolio/
+eleventyComputed:
+  pageTitle: "{{ home.portfolio.heading }} | {{ settings.name }}"
+  pageDescription: "{{ home.meta.portfolio }}"
+---
+<section class="section work">
+  <h1>{{ home.portfolio.heading }}</h1>
+  {% if home.portfolio.intro %}<p class="work-intro">{{ home.portfolio.intro }}</p>{% endif %}
+  {% if collections.portfolio.length %}
+    {% set cards = collections.portfolio %}
+    {% include "cards.njk" %}
+  {% else %}
+    <p class="work-intro">{{ home.portfolio.empty_note }}</p>
+    <p class="work-more"><a class="button button-blue" href="/contact/">{{ settings.nav_cta }}</a></p>
+  {% endif %}
+</section>

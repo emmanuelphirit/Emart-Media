@@ -1,4 +1,4 @@
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 
 const errors = [];
@@ -21,6 +21,10 @@ for (const category of categories) {
 }
 if (!/^https:\/\/[^/]+$/.test(settings.url)) errors.push('Website address must start with https:// and have no slash at the end.');
 if (!existsSync(path.join('src/assets/images', 'emart-logo.webp'))) errors.push('The logo file is missing.');
+
+for (const file of readdirSync('src/content/pages')) {
+  if (/^(services|portfolio|about|contact|admin)\.md$/.test(file)) errors.push(`The extra page "${file}" uses the address of a main page. Give it another title.`);
+}
 
 if (errors.length) {
   console.error('Content problems:\n- ' + errors.join('\n- '));

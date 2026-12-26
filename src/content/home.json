@@ -10,7 +10,7 @@
     "line": "Creative solutions that move businesses forward.",
     "text": "Affordable brand identity and creative solutions for startups, entrepreneurs and growing SMEs in Zambia.",
     "button_label": "Start an enquiry",
-    "button_link": "#order",
+    "button_link": "/contact/",
     "index_heading": "What we design"
   },
   "services": {
@@ -71,8 +71,9 @@
     "text": "We work with startups, entrepreneurs and growing SMEs, and with selected NGOs and organisations. We keep our capacity small, so each project starts with a clear scope and an agreed timeline."
   },
   "portfolio": {
-    "heading": "Selected work",
-    "intro": ""
+    "heading": "Portfolio",
+    "intro": "",
+    "empty_note": "Selected projects will be added soon."
   },
   "testimonials": {
     "heading": "What clients say"
@@ -91,5 +92,15 @@
       "Referral / Word of Mouth",
       "Other"
     ]
+  },
+  "cta": {
+    "heading": "Tell us what you need",
+    "text": "An enquiry is not a commitment: work starts only after you accept a quotation."
+  },
+  "meta": {
+    "services": "Design services and starting prices from Emart Digital Media in Lusaka.",
+    "portfolio": "Selected design work by Emart Digital Media.",
+    "about": "Emart Digital Media is a creative design studio in Lusaka, Zambia.",
+    "enquiry": "Send an enquiry to Emart Digital Media in Lusaka by form, WhatsApp, phone or email."
   }
 }

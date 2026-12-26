@@ -15,7 +15,7 @@ Edit one thing at a time and publish it before starting another change to the sa
 ## Where to change things
 | To change | Open |
 |---|---|
-| Headline, sections, steps, terms, About, form wording, main button | Website pages: home |
+| Text on Home, Services (steps and terms), Portfolio, About and Contact | Website pages: main pages |
 | A new page (e.g. FAQ) | Website pages: extra |
 | Services and prices | Services, packages and prices |
 | Phone, WhatsApp, email, location, social links, menu button | Global website settings |
