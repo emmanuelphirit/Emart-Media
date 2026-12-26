@@ -22,6 +22,7 @@ export default function (config) {
   config.addPassthroughCopy('src/assets');
   config.addPassthroughCopy({ 'src/static': '.' });
   config.addPassthroughCopy('src/admin/index.html');
+  config.addPassthroughCopy('src/admin/config.yml');
   config.addPassthroughCopy('src/admin/preview.js');
   config.addPassthroughCopy({ 'node_modules/decap-cms/dist/*decap-cms.js': 'admin/vendor' });
   // Unpublished entries, and client work without permission, are left out of the build entirely.
