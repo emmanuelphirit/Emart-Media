@@ -4,6 +4,14 @@
 Do not connect the **existing** Netlify project to GitHub, and do not push to or redeploy `main`, until approval. `main` currently holds the old April page, so a build from it could replace your live site.
 First check in the existing project (Deploys, and Project configuration -> Build & deploy) whether it is already linked to the repository. If it is, choose **Lock publishing** on the current deploy before doing anything else.
 
+## Testing on GitHub Pages
+Address: https://emmanuelphirit.github.io/Emart-Media/ (rebuilds on every push to `develop`).
+1. Repository Settings -> Pages -> Source: **GitHub Actions**. This replaces what Pages serves now.
+2. Settings -> Environments -> github-pages -> Deployment branches: add `develop`.
+3. Actions -> Test site on GitHub Pages -> Run workflow (branch `develop`).
+
+The enquiry form cannot send on Pages; WhatsApp and email remain. The CMS at `/admin/` also needs the GitHub provider installed on a Netlify project (the existing one works; it needs no deploy).
+
 ## 1. Push the development branch
 With the supplied `emart-develop.bundle`:
 ```bash

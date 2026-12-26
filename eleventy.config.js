@@ -1,4 +1,5 @@
 import path from 'node:path';
+import { HtmlBasePlugin } from '@11ty/eleventy';
 import Image from '@11ty/eleventy-img';
 import markdownIt from 'markdown-it';
 
@@ -16,6 +17,7 @@ async function picture(source, alt, sizes = '(max-width: 760px) 100vw, 50vw') {
 }
 
 export default function (config) {
+  config.addPlugin(HtmlBasePlugin);
   config.setLibrary('md', markdownIt({ html: false, linkify: true }));
   config.addPassthroughCopy('src/assets');
   config.addPassthroughCopy({ 'src/static': '.' });
@@ -57,5 +59,5 @@ export default function (config) {
   config.addCollection('testimonials', (api) => api.getFilteredByGlob('src/content/testimonials/*.md').sort(byOrder));
   config.addCollection('sitePages', (api) => api.getFilteredByGlob('src/content/pages/*.md'));
 
-  return { dir: { input: 'src', includes: '_includes', data: '_data', output: '_site' }, markdownTemplateEngine: false, htmlTemplateEngine: 'njk' };
+  return { pathPrefix: process.env.PATH_PREFIX || '/', dir: { input: 'src', includes: '_includes', data: '_data', output: '_site' }, markdownTemplateEngine: false, htmlTemplateEngine: 'njk' };
 }

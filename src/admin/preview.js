@@ -1,6 +1,6 @@
 (function () {
   const { CMS, h, createClass } = window;
-  CMS.registerPreviewStyle('/assets/css/styles.css');
+  CMS.registerPreviewStyle('../assets/css/styles.css');
 
   const money = (s) => s.price_type === 'quote' ? 'Custom quote'
     : (s.price_type === 'from' ? 'from ' : '') + 'K' + Number(s.amount || 0).toLocaleString('en-US') + (s.price_type === 'monthly' ? ' per month' : '');
