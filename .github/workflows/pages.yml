@@ -29,7 +29,6 @@ jobs:
           SITE_URL: https://emmanuelphirit.github.io/Emart-Media
           FORM_MODE: none
           NOINDEX: '1'
-          CMS_SITE_DOMAIN: 37d577a0-1e64-45af-b202-6e44d8970452
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

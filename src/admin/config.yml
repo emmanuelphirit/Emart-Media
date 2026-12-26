@@ -1,10 +1,8 @@
 backend:
-  name: github
-  repo: emmanuelphirit/Emart-Media
+  name: turbo-github
+  turbo_site_id: 6f4514eb-4531-4a58-a60b-2023903ac5f7
   branch: develop
-  auth_scope: public_repo
   squash_merges: true
-  site_domain: 37d577a0-1e64-45af-b202-6e44d8970452
 local_backend: true
 publish_mode: editorial_workflow
 show_preview_links: true
