@@ -2,8 +2,6 @@
 (function () {
   "use strict";
 
-  const WHATSAPP_URL = "https://wa.me/260760312940";
-  const EMAIL = "emartdigitalmedia@gmail.com";
   const SEND_TIMEOUT_MS = 20000;
 
   const byId = (id) => document.getElementById(id);
@@ -29,6 +27,9 @@
 
   /* ── Service selection ── */
   const form = byId("enquiry-form");
+  if (!form) return;
+  const { mode, email: EMAIL, success: SUCCESS } = form.dataset;
+  const WHATSAPP_URL = "https://wa.me/" + form.dataset.whatsapp;
   const status = byId("form-status");
   const selection = byId("selection");
   const emptySelection = selection.textContent;
@@ -177,6 +178,7 @@
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     if (sending || !validate()) return;
+    if (mode !== "netlify") { byId("send-whatsapp").click(); return; }
 
     sending = true;
     sendButton.setAttribute("aria-disabled", "true");
@@ -196,7 +198,7 @@
       form.reset();
       form.querySelectorAll("details").forEach((group) => { group.open = false; });
       syncSelection();
-      showStatus("success", "Enquiry sent", "Thank you. We reply within 24 hours, Monday to Saturday.");
+      showStatus("success", "Enquiry sent", SUCCESS);
     } catch (error) {
       // Nothing is cleared, so the visitor can retry or use another route.
       showStatus("error", "We could not confirm your enquiry was sent", "Your details are still in the form. Please try again, or send them by",

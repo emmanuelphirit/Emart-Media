@@ -1,0 +1,95 @@
+{
+  "seo": {
+    "title": "Emart Digital Media | Brand Identity and Design in Zambia",
+    "description": "Affordable brand identity, print, social media and website design for startups, entrepreneurs and growing SMEs in Zambia. See starting prices and send an enquiry.",
+    "share_title": "Emart Digital Media | Designing Tomorrow",
+    "share_description": "Creative solutions that move businesses forward. Brand identity and design for startups, entrepreneurs and growing SMEs in Zambia."
+  },
+  "hero": {
+    "heading": "Designing Tomorrow",
+    "line": "Creative solutions that move businesses forward.",
+    "text": "Affordable brand identity and creative solutions for startups, entrepreneurs and growing SMEs in Zambia.",
+    "button_label": "Start an enquiry",
+    "button_link": "#order",
+    "index_heading": "What we design"
+  },
+  "services": {
+    "heading": "Services and prices",
+    "intro": "“From” prices are starting points. Your quotation confirms the exact scope and deliverables. For complex projects,",
+    "custom_link_label": "request a custom quotation",
+    "pricing_note": "These are six-month introductory prices and will be reviewed after that period."
+  },
+  "process": {
+    "heading": "How a project runs",
+    "steps": [
+      {
+        "title": "Enquiry and quotation",
+        "text": "Tell us what you need. We reply with a quotation that sets out the scope, deliverables, file formats and timeline."
+      },
+      {
+        "title": "50% deposit",
+        "text": "Work begins once half of the agreed price is paid."
+      },
+      {
+        "title": "Drafts and revisions",
+        "text": "You review a draft and send consolidated feedback. Every project includes two revision rounds."
+      },
+      {
+        "title": "Final payment and files",
+        "text": "The remaining 50% is paid, then your final files are released."
+      }
+    ]
+  },
+  "terms": {
+    "heading": "What to expect",
+    "items": [
+      {
+        "label": "Revisions",
+        "text": "One round means your consolidated feedback on a submitted draft, within the agreed scope. Additional rounds, new concepts, major changes and out-of-scope requests are separately quoted."
+      },
+      {
+        "label": "Timelines",
+        "text": "Delivery is agreed around the complexity of the project, current workload and how quickly feedback arrives. Rush delivery is subject to availability."
+      },
+      {
+        "label": "Final files",
+        "text": "Your quotation lists the exact file formats and deliverables. Final files are released after full payment."
+      },
+      {
+        "label": "Printing",
+        "text": "Printing is separately quoted. We order only after the supplier has confirmed and your deposit covers the supplier’s costs."
+      },
+      {
+        "label": "Websites",
+        "text": "Recurring hosting and domain expenses are separate from the design price."
+      }
+    ]
+  },
+  "about": {
+    "heading": "About Emart",
+    "lead": "Emart Digital Media is a creative design studio in Lusaka, Zambia.",
+    "text": "We work with startups, entrepreneurs and growing SMEs, and with selected NGOs and organisations. We keep our capacity small, so each project starts with a clear scope and an agreed timeline."
+  },
+  "portfolio": {
+    "heading": "Selected work",
+    "intro": ""
+  },
+  "testimonials": {
+    "heading": "What clients say"
+  },
+  "enquiry": {
+    "heading": "Start an enquiry",
+    "intro": "Choose what you need and tell us how to reach you. An enquiry is not a commitment: work starts only after you accept a quotation.",
+    "details_hint": "For example: what it is for, sizes, brand colours, or a date you are working towards.",
+    "success_message": "Thank you. We reply within 24 hours, Monday to Saturday.",
+    "heard_via": [
+      "WhatsApp",
+      "Facebook",
+      "Instagram",
+      "TikTok",
+      "LinkedIn",
+      "Referral / Word of Mouth",
+      "Other"
+    ]
+  }
+}

@@ -1,0 +1,181 @@
+---
+layout: base.njk
+permalink: /
+---
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-main">
+        <h1 id="hero-title">{{ home.hero.heading }}</h1>
+        <div class="hero-foot">
+          <p class="hero-line">{{ home.hero.line }}</p>
+          <p class="hero-sub">{{ home.hero.text }}</p>
+          <a class="button button-yellow" href="{{ home.hero.button_link | safeurl }}">{{ home.hero.button_label }}</a>
+        </div>
+      </div>
+      <nav class="hero-index" aria-labelledby="index-title">
+        <h2 id="index-title">{{ home.hero.index_heading }}</h2>
+        <ul role="list">
+          {% for c in categories %}<li><a href="#{{ c.anchor }}">{{ c.title }}</a></li>
+          {% endfor %}
+        </ul>
+      </nav>
+    </section>
+    <section class="section" id="services" aria-labelledby="services-title">
+      <div class="section-head">
+        <h2 id="services-title">{{ home.services.heading }}</h2>
+        <div class="section-intro">
+          <p>{{ home.services.intro }} <a href="#order" data-service="Custom Quotation">{{ home.services.custom_link_label }}</a>.</p>
+          {% if home.services.pricing_note %}<p>{{ home.services.pricing_note }}</p>{% endif %}
+        </div>
+      </div>
+      {% for c in categories %}
+      <article class="division" id="{{ c.anchor }}" aria-labelledby="{{ c.anchor }}-title">
+        <div class="division-intro">
+          <h3 id="{{ c.anchor }}-title">{{ c.title }}</h3>
+          <p>{{ c.note }}</p>
+        </div>
+        <ul class="service-list" role="list">
+          {% for s in c.services %}
+          <li class="service">
+            <div class="service-text">
+              <h4>{{ s.name }}</h4>
+              {% if s.detail %}<p class="service-detail">{{ s.detail }}</p>{% endif %}
+            </div>
+            <p class="price">{{ s | price }}</p>
+            <a class="enquire" href="#order" data-service="{{ s.name }}"><span class="enquire-label">Enquire</span><span class="visually-hidden"> about {{ s.name }}</span></a>
+          </li>
+          {% endfor %}
+        </ul>
+      </article>
+      {% endfor %}
+    </section>
+    <section class="section process" id="process" aria-labelledby="process-title">
+      <h2 id="process-title">{{ home.process.heading }}</h2>
+      <ol class="steps" role="list">
+        {% for s in home.process.steps %}<li><h3>{{ s.title }}</h3><p>{{ s.text }}</p></li>
+        {% endfor %}
+      </ol>
+    </section>
+    <section class="section terms" id="terms" aria-labelledby="terms-title">
+      <h2 id="terms-title">{{ home.terms.heading }}</h2>
+      <dl>
+        {% for t in home.terms.items %}<div><dt>{{ t.label }}</dt><dd>{{ t.text }}</dd></div>
+        {% endfor %}
+      </dl>
+    </section>
+    <section class="section about" id="about" aria-labelledby="about-title">
+      <h2 id="about-title">{{ home.about.heading }}</h2>
+      <div class="about-text">
+        <p class="lead">{{ home.about.lead }}</p>
+        <p>{{ home.about.text }}</p>
+      </div>
+    </section>
+    {% if collections.portfolio.length %}
+    <section class="section work" id="work" aria-labelledby="work-title">
+      <h2 id="work-title">{{ home.portfolio.heading }}</h2>
+      {% if home.portfolio.intro %}<p class="work-intro">{{ home.portfolio.intro }}</p>{% endif %}
+      {% set cards = collections.portfolio | featured %}
+      {% include "cards.njk" %}
+      <p class="work-more"><a href="/work/">See all work</a></p>
+    </section>
+    {% endif %}
+    {% if collections.testimonials.length %}
+    <section class="section quotes" aria-labelledby="quotes-title">
+      <h2 id="quotes-title">{{ home.testimonials.heading }}</h2>
+      <div class="quote-grid">
+        {% for t in collections.testimonials %}
+        <figure><blockquote><p>{{ t.data.quote }}</p></blockquote>
+          <figcaption><strong>{{ t.data.person }}</strong>{% if t.data.role %}, {{ t.data.role }}{% endif %}</figcaption></figure>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+    <section class="section order" id="order" aria-labelledby="order-title">
+      <div class="section-head">
+        <h2 id="order-title">{{ home.enquiry.heading }}</h2>
+        <div class="section-intro">
+          <p>{{ home.enquiry.intro }}</p>
+        </div>
+      </div>
+
+      <div class="order-grid">
+        <form class="enquiry-form" id="enquiry-form" name="enquiry" method="POST"{% if build.formMode == "netlify" %} data-netlify="true" netlify-honeypot="bot-field"{% endif %} data-mode="{{ build.formMode }}" data-whatsapp="{{ settings.whatsapp | digits }}" data-email="{{ settings.email }}" data-success="{{ home.enquiry.success_message }}">
+          {% if build.formMode == "netlify" %}<input type="hidden" name="form-name" value="enquiry" />
+          <input type="hidden" name="subject" value="New website enquiry (%{submissionId})" />
+          <p class="visually-hidden" aria-hidden="true">
+            <label>Leave this field empty <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
+          </p>{% else %}<noscript><p>To send an enquiry, use the contact details on this page.</p></noscript>{% endif %}
+
+          <fieldset class="picker" id="services-field" aria-describedby="services-error">
+            <legend tabindex="-1" id="services-legend">Which services do you need? <span class="required">(required)</span></legend>
+            <p class="selection" id="selection" role="status">Open a category and tick one or more services.</p>
+            <div class="picker-groups">
+              {% for c in categories %}
+              <details class="picker-group">
+                <summary><span>{{ c.title }}</span><span class="picker-count"></span></summary>
+                {% for s in c.services %}<label class="option"><input type="checkbox" name="services[]" value="{{ s.name }}" data-price="{{ s | price }}" /><span class="option-name">{{ s.name }}</span><span class="option-price">{{ s | price }}</span></label>
+                {% endfor %}
+              </details>
+              {% endfor %}
+              <label class="option option-custom"><input type="checkbox" name="services[]" value="Custom Quotation" data-price="Custom quote" /><span class="option-name">Custom Quotation</span><span class="option-price">For complex projects</span></label>
+            </div>
+            <p class="error" id="services-error" hidden></p>
+          </fieldset>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="fname">Full name <span class="required">(required)</span></label>
+              <input type="text" id="fname" name="name" autocomplete="name" required maxlength="120" aria-describedby="fname-error" />
+              <p class="error" id="fname-error" hidden></p>
+            </div>
+            <div class="field">
+              <label for="fphone">Phone or WhatsApp <span class="required">(required)</span></label>
+              <input type="tel" id="fphone" name="phone" autocomplete="tel" required maxlength="30" aria-describedby="fphone-error" />
+              <p class="error" id="fphone-error" hidden></p>
+            </div>
+            <div class="field">
+              <label for="femail">Email</label>
+              <input type="email" id="femail" name="email" autocomplete="email" maxlength="254" aria-describedby="femail-error" />
+              <p class="error" id="femail-error" hidden></p>
+            </div>
+            <div class="field">
+              <label for="fbiz">Business or brand name</label>
+              <input type="text" id="fbiz" name="business" autocomplete="organization" maxlength="160" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="fnotes">Project details</label>
+            <p class="hint" id="fnotes-hint">{{ home.enquiry.details_hint }}</p>
+            <textarea id="fnotes" name="message" rows="5" maxlength="3000" aria-describedby="fnotes-hint"></textarea>
+          </div>
+
+          <div class="field">
+            <label for="fhow">How did you hear about us?</label>
+            <select id="fhow" name="heard-via">
+              <option value="">Select an option</option>{% for h in home.enquiry.heard_via %}<option>{{ h }}</option>{% endfor %}
+            </select>
+          </div>
+
+          <div class="send">
+            {% if build.formMode == "netlify" %}<button class="button button-blue" id="send-form" type="submit">Send enquiry</button>{% endif %}
+            <div class="send-alternatives" id="send-alternatives" hidden>
+              <p>{% if build.formMode == "netlify" %}Or send the same details by{% else %}Send your enquiry by{% endif %}</p>
+              <button class="button button-line" id="send-whatsapp" type="button">WhatsApp</button>
+              <button class="button button-line" id="send-email" type="button">Email</button>
+            </div>
+          </div>
+          <div class="form-status" id="form-status" role="status" tabindex="-1"></div>
+        </form>
+
+        <aside class="contact" aria-labelledby="contact-title">
+          <h3 id="contact-title">Contact us directly</h3>
+          <dl>
+            <div><dt>WhatsApp</dt><dd><a href="https://wa.me/{{ settings.whatsapp | digits }}" target="_blank" rel="noopener">{{ settings.whatsapp }}</a></dd></div>
+            <div><dt>Call</dt><dd>{% for p in settings.phones %}<a href="tel:+{{ p | digits }}">{{ p }}</a>{% if not loop.last %}<br />{% endif %}{% endfor %}</dd></div>
+            <div><dt>Email</dt><dd><a href="mailto:{{ settings.email }}">{{ settings.email }}</a></dd></div>
+            <div><dt>Location</dt><dd>{{ settings.location }}</dd></div>
+            <div><dt>Response time</dt><dd>{{ settings.response_time }}</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </section>

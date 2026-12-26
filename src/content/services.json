@@ -1,0 +1,255 @@
+{
+  "categories": [
+    {
+      "title": "Brand Identity Development",
+      "anchor": "brand-identity",
+      "note": "Naming, extensive research, packaging and further applications are not included unless separately quoted.",
+      "visible": true,
+      "services": [
+        {
+          "name": "Startup Logo Design",
+          "detail": "2 initial concepts, refinement of one selected concept, and final logo files.",
+          "price_type": "from",
+          "amount": 1000,
+          "visible": true
+        },
+        {
+          "name": "Business Identity Package",
+          "detail": "Logo, colour palette, typography, business card and letterhead.",
+          "price_type": "from",
+          "amount": 2500,
+          "visible": true
+        },
+        {
+          "name": "Complete Brand Identity",
+          "detail": "Everything in the Business Identity Package, plus social media profile graphics and basic brand guidelines.",
+          "price_type": "from",
+          "amount": 4000,
+          "visible": true
+        },
+        {
+          "name": "Business Card Design",
+          "detail": "",
+          "price_type": "from",
+          "amount": 250,
+          "visible": true
+        },
+        {
+          "name": "Letterhead Design",
+          "detail": "",
+          "price_type": "from",
+          "amount": 250,
+          "visible": true
+        },
+        {
+          "name": "Basic Brand Guidelines",
+          "detail": "",
+          "price_type": "from",
+          "amount": 500,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "title": "Business Documentation",
+      "anchor": "business-documentation",
+      "note": "You supply the approved content and images. Copywriting and research are separately quoted.",
+      "visible": true,
+      "services": [
+        {
+          "name": "4-page Company Profile",
+          "detail": "",
+          "price_type": "from",
+          "amount": 900,
+          "visible": true
+        },
+        {
+          "name": "8-page Company Profile",
+          "detail": "",
+          "price_type": "from",
+          "amount": 1500,
+          "visible": true
+        },
+        {
+          "name": "12-page Company Profile",
+          "detail": "",
+          "price_type": "from",
+          "amount": 2200,
+          "visible": true
+        },
+        {
+          "name": "Business Proposal Design",
+          "detail": "",
+          "price_type": "from",
+          "amount": 800,
+          "visible": true
+        },
+        {
+          "name": "Business Presentation",
+          "detail": "",
+          "price_type": "from",
+          "amount": 1000,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "title": "Marketing and Print Design",
+      "anchor": "marketing-print",
+      "note": "Prices cover design. Printing is separately quoted.",
+      "visible": true,
+      "services": [
+        {
+          "name": "Promotional Graphic",
+          "detail": "",
+          "price_type": "from",
+          "amount": 300,
+          "visible": true
+        },
+        {
+          "name": "Flyer Design",
+          "detail": "",
+          "price_type": "from",
+          "amount": 400,
+          "visible": true
+        },
+        {
+          "name": "Poster Design",
+          "detail": "",
+          "price_type": "from",
+          "amount": 500,
+          "visible": true
+        },
+        {
+          "name": "Menu Design",
+          "detail": "",
+          "price_type": "from",
+          "amount": 700,
+          "visible": true
+        },
+        {
+          "name": "Brochure Design",
+          "detail": "",
+          "price_type": "from",
+          "amount": 1000,
+          "visible": true
+        },
+        {
+          "name": "Multi-page Brochure",
+          "detail": "",
+          "price_type": "from",
+          "amount": 1500,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "title": "Social Media Design",
+      "anchor": "social-media",
+      "note": "Design only. Content creation, captions, posting, community management, photography and advertising management are excluded unless separately agreed.",
+      "visible": true,
+      "services": [
+        {
+          "name": "5 Social Media Designs",
+          "detail": "",
+          "price_type": "fixed",
+          "amount": 1000,
+          "visible": true
+        },
+        {
+          "name": "10 Social Media Designs",
+          "detail": "",
+          "price_type": "fixed",
+          "amount": 1900,
+          "visible": true
+        },
+        {
+          "name": "20 Social Media Designs",
+          "detail": "",
+          "price_type": "fixed",
+          "amount": 3500,
+          "visible": true
+        },
+        {
+          "name": "Monthly Retainer: 8 Designs",
+          "detail": "8 designs per month. Quantity, platforms, schedule and scope are set out in your agreement.",
+          "price_type": "monthly",
+          "amount": 1800,
+          "visible": true
+        },
+        {
+          "name": "Monthly Retainer: 12 Designs",
+          "detail": "12 designs per month. Quantity, platforms, schedule and scope are set out in your agreement.",
+          "price_type": "monthly",
+          "amount": 2500,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "title": "Digital Presence Solutions",
+      "anchor": "digital-presence",
+      "note": "Domain registration, hosting, premium themes or plugins, paid integrations, ongoing maintenance and custom functionality are separately quoted.",
+      "visible": true,
+      "services": [
+        {
+          "name": "Social Media Profile Setup",
+          "detail": "",
+          "price_type": "from",
+          "amount": 500,
+          "visible": true
+        },
+        {
+          "name": "Basic Business Website",
+          "detail": "Up to 5 pages: Home, About, Services, Gallery/Portfolio and Contact. Responsive design, basic SEO setup, and a contact form where supported.",
+          "price_type": "from",
+          "amount": 4500,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "title": "Outdoor Print Design",
+      "anchor": "outdoor-print",
+      "note": "This is artwork, not in-house printing. Physical printing, materials, transport and installation are separately quoted and subject to supplier confirmation.",
+      "visible": true,
+      "services": [
+        {
+          "name": "Outdoor Banner Artwork",
+          "detail": "",
+          "price_type": "from",
+          "amount": 600,
+          "visible": true
+        },
+        {
+          "name": "Billboard Artwork",
+          "detail": "",
+          "price_type": "from",
+          "amount": 1200,
+          "visible": true
+        },
+        {
+          "name": "Shop Signage Artwork",
+          "detail": "",
+          "price_type": "from",
+          "amount": 900,
+          "visible": true
+        },
+        {
+          "name": "Directional Signage",
+          "detail": "",
+          "price_type": "from",
+          "amount": 600,
+          "visible": true
+        },
+        {
+          "name": "Outdoor Campaign Artwork",
+          "detail": "",
+          "price_type": "quote",
+          "amount": null,
+          "visible": true
+        }
+      ]
+    }
+  ]
+}

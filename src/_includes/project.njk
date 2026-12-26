@@ -1,0 +1,16 @@
+---
+layout: base.njk
+---
+<article class="section story">
+  <p><a href="/work/">All work</a></p>
+  <h1>{{ title }}</h1>
+  <p class="story-meta">{{ category }}{% if client %} · {{ client }}{% endif %}</p>
+  <p class="story-lead">{{ summary }}</p>
+  {% picture cover, cover_alt, "100vw" %}
+  <div class="prose">{{ content | safe }}</div>
+  <div class="gallery">
+    {% for shot in gallery %}<figure>{% picture shot.image, shot.alt %}{% if shot.caption %}<figcaption>{{ shot.caption }}</figcaption>{% endif %}</figure>
+    {% endfor %}
+  </div>
+  <p><a class="button button-blue" href="/#order">{{ settings.nav_cta }}</a></p>
+</article>

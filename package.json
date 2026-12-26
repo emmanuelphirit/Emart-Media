@@ -1,0 +1,32 @@
+{
+  "name": "emart-digital-media",
+  "version": "1.0.0",
+  "description": "Emart Digital Media website",
+  "scripts": {
+    "validate": "node scripts/validate.js",
+    "build": "npm run validate && node scripts/clean.js && eleventy",
+    "start": "eleventy --serve",
+    "cms": "decap-server",
+    "backup": "node scripts/backup.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/emmanuelphirit/Emart-Media.git"
+  },
+  "bugs": {
+    "url": "https://github.com/emmanuelphirit/Emart-Media/issues"
+  },
+  "homepage": "https://github.com/emmanuelphirit/Emart-Media#readme",
+  "devDependencies": {
+    "@11ty/eleventy": "3.2.0",
+    "@11ty/eleventy-img": "7.1.1",
+    "decap-cms": "3.20.0",
+    "decap-server": "3.12.1",
+    "markdown-it": "15.2.1"
+  },
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  }
+}

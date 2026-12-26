@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{ pageTitle or home.seo.title }}</title>
+  <meta name="description" content="{{ pageDescription or home.seo.description }}" />
+  <link rel="canonical" href="{{ settings.url }}{{ page.url }}" />
+  <meta name="theme-color" content="#0468DA" />
+
+  <!-- Sharing previews -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="{{ settings.name }}" />
+  <meta property="og:locale" content="en_GB" />
+  <meta property="og:url" content="{{ settings.url }}{{ page.url }}" />
+  <meta property="og:title" content="{{ pageTitle or home.seo.share_title }}" />
+  <meta property="og:description" content="{{ pageDescription or home.seo.share_description }}" />
+  <meta property="og:image" content="{{ settings.url }}/assets/images/social-share.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="{{ settings.name }} logo" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="{{ pageTitle or home.seo.share_title }}" />
+  <meta name="twitter:description" content="{{ pageDescription or home.seo.share_description }}" />
+  <meta name="twitter:image" content="{{ settings.url }}/assets/images/social-share.png" />
+
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/images/favicon.png" />
+  <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png" />
+  <link rel="preload" href="/assets/fonts/red-hat-display.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+  <script src="/assets/js/main.js" defer></script>
+
+  <script type="application/ld+json">{{ settings | jsonld | safe }}</script>
+  {% if build.noindex %}<meta name="robots" content="noindex" />{% endif %}
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <a class="logo" href="/" aria-label="{{ settings.name }}, home">
+      <img src="/assets/images/emart-logo.webp" width="720" height="313" alt="{{ settings.name }}" />
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="{% if page.url != "/" %}/{% endif %}#services">Services</a>
+      {% if collections.portfolio.length %}<a href="/work/">Work</a>{% endif %}
+      <a href="{% if page.url != "/" %}/{% endif %}#process">How it works</a>
+      <a href="{% if page.url != "/" %}/{% endif %}#about">About</a>
+      {% for p in collections.sitePages %}{% if p.data.show_in_menu %}<a href="{{ p.url }}">{{ p.data.title }}</a>{% endif %}{% endfor %}
+      <a class="nav-cta" href="{% if page.url != "/" %}/{% endif %}#order">{{ settings.nav_cta }}</a>
+    </nav>
+  </header>
+
+  <main id="main">
+{{ content | safe }}
+  </main>
+
+  <footer class="site-footer">
+    <img src="/assets/images/emart-logo.webp" width="720" height="313" alt="{{ settings.name }}" loading="lazy" />
+    <p class="footer-tag">{{ settings.tagline }}</p>
+    <p class="footer-copy">© <span id="year">{{ build.year }}</span> {{ settings.name }}, {{ settings.location }}. All rights reserved.<br /><a href="{{ settings.url }}">{{ settings.url | bare }}</a>
+      {% for s in settings.social %} · <a href="{{ s.url | safeurl }}" rel="noopener" target="_blank">{{ s.label }}</a>{% endfor %}</p>
+  </footer>
+</body>
+</html>
