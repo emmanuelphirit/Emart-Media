@@ -4,7 +4,7 @@ layout: base.njk
 <article class="section story">
   <p><a href="/portfolio/">All work</a></p>
   <h1>{{ title }}</h1>
-  <p class="story-meta">{{ category }}{% if client %} · {{ client }}{% endif %}</p>
+  <p class="story-meta">{{ category }} · {{ date.getFullYear() }}{% if client %} · {{ client }}{% endif %}</p>
   <p class="story-lead">{{ summary }}</p>
   {% picture cover, cover_alt, "100vw" %}
   <div class="prose">{{ content | safe }}</div>
