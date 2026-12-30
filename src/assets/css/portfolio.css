@@ -1,18 +1,5 @@
 /* PORTFOLIO PAGE */
 .portfolio-page { padding-top: clamp(28px, 4vw, 56px); }
-.portfolio-cover {
-  width: min(100%, 1180px);
-  margin: 0 auto clamp(52px, 7vw, 92px);
-  overflow: hidden;
-  background: var(--tint);
-}
-.portfolio-cover img {
-  display: block;
-  width: 100%;
-  height: auto;
-  max-height: 620px;
-  object-fit: contain;
-}
 .portfolio-heading { margin-bottom: clamp(36px, 5vw, 64px); }
 .portfolio-kicker {
   margin-bottom: 12px;

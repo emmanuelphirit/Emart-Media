@@ -4,6 +4,7 @@ category: "Campaign design"
 date: "2026-02-05"
 summary: "A coordinated event campaign for the Tweende Health Run, including event promotion, activity-report graphics, participant frames and countdown creatives."
 cover: "/uploads/20260205-215226.webp"
+card_cover: "/uploads/card-tweende.webp"
 cover_alt: "Tweende Health Run event poster"
 gallery:
   - image: "/uploads/20260128-185335.webp"
@@ -28,5 +29,5 @@ gallery:
     alt: "Health Run countdown: twelve days left"
 permission: true
 published: true
-featured: false
+featured: true
 order: 20

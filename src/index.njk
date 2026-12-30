@@ -24,7 +24,12 @@ permalink: /
       <h2 id="work-title">{{ home.portfolio.heading }}</h2>
       {% if home.portfolio.intro %}<p class="work-intro">{{ home.portfolio.intro }}</p>{% endif %}
       {% set cards = collections.portfolio | featured %}
-      {% include "cards.njk" %}
+      <ul class="work-grid" role="list">
+        {% asyncEach item in cards %}
+        <li><a href="{{ item.url }}">{% picture item.data.card_cover or item.data.cover, item.data.cover_alt, "(max-width: 760px) 100vw, 33vw" %}
+          <strong>{{ item.data.title }}</strong><span>{{ item.data.category }}</span></a></li>
+        {% endeach %}
+      </ul>
       <p class="work-more"><a href="/portfolio/">See all work</a></p>
     </section>
     {% endif %}

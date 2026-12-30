@@ -6,10 +6,6 @@ eleventyComputed:
   pageDescription: "{{ home.meta.portfolio }}"
 ---
 <section class="section work portfolio-page">
-  <div class="portfolio-cover" aria-label="Emart Digital Media portfolio cover">
-    {% picture "/uploads/20250830-104131.webp", "Portfolio — selected creative work by Emart Digital Media", "(max-width: 760px) 100vw, 1200px" %}
-  </div>
-
   <header class="portfolio-heading">
     <p class="portfolio-kicker">Selected creative work</p>
     <h1>{{ home.portfolio.heading }}</h1>
@@ -32,7 +28,7 @@ eleventyComputed:
       {% for item in collections.portfolio %}
         <li class="portfolio-card" data-year="{{ item.date.getFullYear() }}">
           <a href="{{ item.url }}">
-            {% picture item.data.cover, item.data.cover_alt, "(max-width: 760px) 100vw, 33vw" %}
+            {% picture item.data.card_cover or item.data.cover, item.data.cover_alt, "(max-width: 760px) 100vw, 33vw" %}
             <strong>{{ item.data.title }}</strong>
             <span class="portfolio-card-meta">{{ item.data.category }} <span aria-hidden="true">·</span> {{ item.date.getFullYear() }}</span>
           </a>
