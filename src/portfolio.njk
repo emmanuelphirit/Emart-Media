@@ -17,7 +17,7 @@ eleventyComputed:
       <span class="portfolio-filter-label">Browse by year</span>
       <div class="portfolio-filter-options" role="group" aria-label="Portfolio year filters">
         <button type="button" class="portfolio-filter-button" data-year-filter="all" aria-pressed="true">All work</button>
-        {% for year in [2026, 2025, 2024, 2023] %}
+        {% for year in collections.portfolio | years %}
           <button type="button" class="portfolio-filter-button" data-year-filter="{{ year }}" aria-pressed="false">{{ year }}</button>
         {% endfor %}
       </div>

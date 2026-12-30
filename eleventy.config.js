@@ -44,6 +44,7 @@ export default function (config) {
     const featured = items.filter((item) => item.data.featured);
     return (featured.length ? featured : items).slice(0, 3);
   });
+  config.addFilter('years', (items) => [...new Set(items.map((item) => item.date.getFullYear()))].sort((a, b) => b - a));
   config.addFilter('jsonld', (s) => JSON.stringify({
     '@context': 'https://schema.org', '@type': 'ProfessionalService',
     name: s.name, slogan: s.tagline, url: `${s.url}/`,
