@@ -5,12 +5,41 @@ eleventyComputed:
   pageTitle: "{{ home.portfolio.heading }} | {{ settings.name }}"
   pageDescription: "{{ home.meta.portfolio }}"
 ---
-<section class="section work">
-  <h1>{{ home.portfolio.heading }}</h1>
-  {% if home.portfolio.intro %}<p class="work-intro">{{ home.portfolio.intro }}</p>{% endif %}
+<section class="section work portfolio-page">
+  <div class="portfolio-cover" aria-label="Emart Digital Media portfolio cover">
+    {% picture "/uploads/20250830-104131.webp", "Portfolio — selected creative work by Emart Digital Media", "(max-width: 760px) 100vw, 1200px" %}
+  </div>
+
+  <header class="portfolio-heading">
+    <p class="portfolio-kicker">Selected creative work</p>
+    <h1>{{ home.portfolio.heading }}</h1>
+    {% if home.portfolio.intro %}<p class="work-intro">{{ home.portfolio.intro }}</p>{% endif %}
+  </header>
+
   {% if collections.portfolio.length %}
-    {% set cards = collections.portfolio %}
-    {% include "cards.njk" %}
+    <div class="portfolio-filter" aria-label="Filter projects by year">
+      <span class="portfolio-filter-label">Browse by year</span>
+      <div class="portfolio-filter-options" role="group" aria-label="Portfolio year filters">
+        <button type="button" class="portfolio-filter-button" data-year-filter="all" aria-pressed="true">All work</button>
+        {% for year in [2026, 2025, 2024, 2023] %}
+          <button type="button" class="portfolio-filter-button" data-year-filter="{{ year }}" aria-pressed="false">{{ year }}</button>
+        {% endfor %}
+      </div>
+      <p class="portfolio-result-count" id="portfolio-result-count" aria-live="polite">{{ collections.portfolio.length }} projects</p>
+    </div>
+
+    <ul class="work-grid portfolio-grid" role="list" id="portfolio-grid">
+      {% for item in collections.portfolio %}
+        <li class="portfolio-card" data-year="{{ item.date.getFullYear() }}">
+          <a href="{{ item.url }}">
+            {% picture item.data.cover, item.data.cover_alt, "(max-width: 760px) 100vw, 33vw" %}
+            <strong>{{ item.data.title }}</strong>
+            <span class="portfolio-card-meta">{{ item.data.category }} <span aria-hidden="true">·</span> {{ item.date.getFullYear() }}</span>
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+    <p class="portfolio-no-results" id="portfolio-no-results" hidden>No projects are listed for this year yet. Choose another year to view more work.</p>
   {% else %}
     <p class="work-intro">{{ home.portfolio.empty_note }}</p>
     <p class="work-more"><a class="button button-blue" href="/contact/">{{ settings.nav_cta }}</a></p>
