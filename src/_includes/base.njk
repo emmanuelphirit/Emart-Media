@@ -52,7 +52,7 @@
     <img src="/assets/images/emart-logo.webp" width="720" height="313" alt="{{ settings.name }}" loading="lazy" />
     <p class="footer-tag">{{ settings.tagline }}</p>
     <p class="footer-copy">© <span id="year">{{ build.year }}</span> {{ settings.name }}, {{ settings.location }}. All rights reserved.<br /><a href="{{ settings.url }}">{{ settings.url | bare }}</a>
-      {% for s in settings.social %} · <a href="{{ s.url | safeurl }}" rel="noopener" target="_blank">{{ s.label }}</a>{% endfor %}</p>
+      {% for s in settings.social %} · <a href="{{ s.url | safeurl }}" rel="noopener" target="_blank">{{ s.label }}</a>{% endfor %}<br /><a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms-of-service/">Terms of Service</a></p>
   </footer>
 </body>
 </html>
