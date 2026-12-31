@@ -12,5 +12,5 @@ gallery:
     alt: "Adolescent Forum Zambia promotional banner"
 permission: true
 published: true
-featured: false
+featured: true
 order: 50

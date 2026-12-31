@@ -1,6 +1,0 @@
-<ul class="work-grid" role="list">
-  {% for item in cards %}
-  <li><a href="{{ item.url }}">{% picture item.data.cover, item.data.cover_alt, "(max-width: 760px) 100vw, 33vw" %}
-    <strong>{{ item.data.title }}</strong><span>{{ item.data.category }}</span></a></li>
-  {% endfor %}
-</ul>

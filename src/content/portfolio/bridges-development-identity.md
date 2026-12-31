@@ -14,5 +14,5 @@ gallery:
     alt: "Bridges Development symbol artwork"
 permission: true
 published: true
-featured: false
+featured: true
 order: 60

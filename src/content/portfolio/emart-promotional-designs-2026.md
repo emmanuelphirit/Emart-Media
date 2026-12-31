@@ -4,6 +4,7 @@ category: "Social media design"
 date: "2026-12-24"
 summary: "A selection of Emart promotional creatives covering design-service promotion, social media visibility, business enquiries and restaurant menu design."
 cover: "/uploads/20261224-160031.webp"
+card_cover: "/uploads/card-emart-2026.webp"
 cover_alt: "Emart digital media webinar promotional graphic"
 gallery:
   - image: "/uploads/20260207-131217.webp"

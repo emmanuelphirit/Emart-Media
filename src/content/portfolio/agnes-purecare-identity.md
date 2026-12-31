@@ -4,6 +4,7 @@ category: "Brand identity"
 date: "2025-08-25"
 summary: "A coordinated brand and packaging direction for a personal-care product range, combining a botanical identity with label layouts and product presentation graphics."
 cover: "/uploads/20250825-182133.webp"
+card_cover: "/uploads/card-agnes.webp"
 cover_alt: "Agnes Purecare brand logo"
 gallery:
   - image: "/uploads/20250826-184540.webp"
