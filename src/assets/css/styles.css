@@ -303,3 +303,6 @@ legend { font-family: var(--display); font-size: 1.35rem; font-weight: 800; line
 .band .band-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: 28px; }
 .band a:not(.button) { color: var(--ink); font-weight: 700; }
 @media (min-width: 761px) and (max-width: 900px) { .site-nav { gap: 14px; font-size: 0.9375rem; } .logo img { width: 110px; } }
+
+/* Legal links appear in the phone menu only; wider screens have them in the footer. */
+@media (min-width: 761px) { .site-nav .nav-legal { display: none; } }

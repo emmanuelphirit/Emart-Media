@@ -42,6 +42,8 @@
     <nav class="site-nav" id="site-nav" aria-label="Main">
       {% for item in [["/", "Home"], ["/services/", "Services"], ["/portfolio/", "Portfolio"], ["/about/", "About"], ["/contact/", "Contact"]] %}<a href="{{ item[0] }}"{% if page.url == item[0] %} aria-current="page"{% endif %}>{{ item[1] }}</a>
       {% endfor %}{% for p in collections.sitePages %}{% if p.data.show_in_menu %}<a href="{{ p.url }}">{{ p.data.title }}</a>{% endif %}{% endfor %}
+      <a class="nav-legal" href="/privacy-policy/"{% if page.url == "/privacy-policy/" %} aria-current="page"{% endif %}>Privacy Policy</a>
+      <a class="nav-legal" href="/terms-of-service/"{% if page.url == "/terms-of-service/" %} aria-current="page"{% endif %}>Terms of Service</a>
       <a class="nav-cta" href="/contact/#order">{{ settings.nav_cta }}</a>
     </nav>
   </header>
